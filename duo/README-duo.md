@@ -235,6 +235,29 @@ bash ~/eddy-duo/scripts/flash-eddy-uf2.sh
 If Klipper changes config symbols or Eddy probe config syntax, build-time verification and
 runtime config errors should surface quickly.
 
+## Verified 2026-11-27 v0.14.0 Build
+
+A clean Eddy RP2040 build was compiled from the upstream Klipper `v0.14.0` tag
+(`c9559fa04ec6`, release 2026-11-20) with:
+
+- RP2040 architecture
+- USB serial communication
+- no bootloader offset
+- `GENERIC_03H` flash chip
+- stage2 CLKDIV 4
+
+Artifact:
+
+- `duo/firmware-builds/20261127-v0.14.0/eddy-rp2040-v0.14.0-20261127_161535.uf2`
+- SHA256:
+  `6f5a77bd89c500cd35063523db8715badecaf0d2793424f67486435f6e79c623`
+
+This artifact passed local build/critical-setting verification but has not been
+flashed. Flashing remains blocked until Eddy appears as a RP2040 BOOTSEL USB
+device (`2e8a:*`) or a working normal serial device returns. The build must not
+be used as a substitute for verifying the USB cable, connector, data wires,
+board, or BOOTSEL mode.
+
 ## Key Files in This Fork
 
 - duo/scripts/setup-eddy-dev.sh
