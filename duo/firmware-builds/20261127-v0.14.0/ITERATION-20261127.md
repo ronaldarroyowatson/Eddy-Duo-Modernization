@@ -53,3 +53,36 @@ loaded onto a board that is neither visible in normal USB mode nor in BOOTSEL.
 7. Re-enumerate and verify `/dev/serial/by-id/*`.
 8. Update `[mcu eddy] serial:` only to the new exact serial node.
 9. Restart Klipper and preserve the previous config as a timestamped backup.
+
+## Live BOOT-attempt check - 2026-11-27 16:17
+
+At this check, Eddy was not represented by:
+
+- `2e8a:*` BOOTSEL/UF2 mode;
+- `1d50:614e` Klipper normal mode;
+- `/dev/serial/by-id/usb-Klipper_rp2040_50445061284BC91C-if00`;
+- any third `/dev/ttyACM*` or `/dev/ttyUSB*`.
+
+Only the known Nitehawk RP2040 and main STM32 were enumerated.
+
+This does not prove firmware is erased or corrupt. It proves that no Eddy USB
+device was visible during the check. The decisive firmware test is a confirmed
+BOOTSEL entry while the Eddy BOOT button is held and `lsusb` is run. If
+BOOTSEL appears, the UF2 can be flashed. If BOOTSEL does not appear after a
+confirmed direct-cable attempt, wiring/connector/controller remains the
+highest-priority physical investigation.
+
+## Confirmed no-BOOTSEL check - 2026-11-27 16:18
+
+Linux was checked again and found no Eddy:
+
+- no `2e8a:*`;
+- no Eddy `1d50:614e`;
+- no Eddy serial node;
+- no third `ttyACM*` or `ttyUSB*`.
+
+The only RP2040 USB device remains Nitehawk with serial
+`3232323236199C3A`. The full USB inventory has no unknown Eddy-like device.
+
+Therefore a firmware UF2 exists and is ready for use, but it cannot be loaded
+until Eddy enters BOOTSEL or at least enumerates in a normal USB mode.
